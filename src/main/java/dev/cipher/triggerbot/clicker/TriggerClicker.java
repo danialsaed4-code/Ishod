@@ -92,7 +92,7 @@ public final class TriggerClicker {
                 || player.isInLava()
                 || player.isClimbing()
                 || player.getPose() == EntityPose.SWIMMING
-                || player.getPose() == EntityPose.FALL_FLYING
+                || AttackCritical.is_gliding(player)
                 || player.hasVehicle()
                 || player.getAbilities().flying;
     }

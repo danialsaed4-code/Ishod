@@ -3,7 +3,6 @@ package dev.cipher.triggerbot.clicker;
 
 import dev.cipher.triggerbot.sprint.SprintControl;
 import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.entity.EntityPose;
 
 public final class AttackCritical {
     private final SprintControl sprint;
@@ -23,7 +22,16 @@ public final class AttackCritical {
      */
     public boolean is_sprinting(ClientPlayerEntity player, boolean server_sprint) {
         return server_sprint
-                && player.getPose() != EntityPose.FALL_FLYING
+                && !is_gliding(player)
                 && !player.isTouchingWater();
+    }
+
+    /**
+     * Elytra pose. The Yarn constant name differs between versions (FALL_FLYING is absent in 1.21.4 Yarn),
+     * so it is matched by the enum's own name, which is the vanilla literal and does not depend on mappings.
+     */
+    public static boolean is_gliding(ClientPlayerEntity player) {
+        String pose = player.getPose().name();
+        return pose.equals("FALL_FLYING") || pose.equals("GLIDING");
     }
 }
